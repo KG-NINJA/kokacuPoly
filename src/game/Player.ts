@@ -3,6 +3,7 @@ import { COLORS } from "../config/graphicsConfig";
 import { GAME } from "../config/gameConfig";
 import type { InputSnapshot } from "./InputManager";
 import { PlayerMovement } from "./PlayerMovement";
+import { applyPolygonStyle } from "../graphics/PolygonStyle";
 
 export class Player {
   readonly group = new THREE.Group();
@@ -62,6 +63,16 @@ export class Player {
         this.group.add(pivot);
       }
     }
+    const trim = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff38bb).multiplyScalar(1.7) });
+    for (const side of [-1, 1]) {
+      const shoulder = new THREE.Mesh(new THREE.OctahedronGeometry(0.65), white);
+      shoulder.scale.set(0.7, 0.6, 1.5);
+      shoulder.position.set(side * 1.05, 0.6, -0.25);
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 1.5), trim);
+      strip.position.set(side * 0.75, 0.83, -0.1);
+      this.group.add(shoulder, strip);
+    }
+    applyPolygonStyle(this.group);
     scene.add(this.group);
     this.reset();
   }

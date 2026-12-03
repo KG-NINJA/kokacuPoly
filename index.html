@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-    <meta name="theme-color" content="#020a0d" />
+    <meta name="theme-color" content="#060313" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><path d=%22M16 2 29 9v14l-13 7L3 23V9z%22 fill=%22none%22 stroke=%22%2341ffe6%22 stroke-width=%222%22/><circle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23ffcf45%22/></svg>" />
     <title>VECTOR CRAWLER</title>
   </head>
@@ -57,16 +57,18 @@
         </div>
       </div>
       <main id="title-screen" class="overlay">
-        <p class="eyebrow">NEURAL DEFENSE INCURSION // 01</p>
-        <h1>VECTOR<br /><em>CRAWLER</em></h1>
-        <p class="lead">ボスを撃破して、次の戦場へ。<br />スキャンで弱点を暴き、追尾攻撃とスライドを使いこなせ。</p>
+        <header class="title-topline"><span><i></i> KOKACU<span class="brand-poly">POLY</span></span><span>NEURAL LINK <b>ONLINE</b></span></header>
+        <div class="title-content">
+        <p class="eyebrow">360° POLYGON COMBAT <span>//</span> 四脚機動戦闘</p>
+        <h1>VECTOR<br /><em>CRAWLER</em><span class="title-edition">CYBERNETIC INCURSION</span></h1>
+        <p class="lead">ネオンの深淵を、駆け抜けろ。<br /><span>壁も天井も戦場だ。弱点を暴き、防衛網を突破せよ。</span></p>
         <div class="stage-select" aria-label="ステージ選択">
-          <span>STAGE SELECT</span>
+          <span>SELECT YOUR SECTOR <b>01 — 04</b></span>
           <div>
-            <button class="primary" data-stage-start="1">STAGE 1<small>防衛トンネル</small></button>
-            <button data-stage-start="2">STAGE 2<small>建築群・防衛コア</small></button>
-            <button data-stage-start="3">STAGE 3<small>大型多脚戦車</small></button>
-            <button data-stage-start="4">STAGE 4<small>巨大攻撃ヘリ</small></button>
+            <button class="primary" data-stage-start="1"><span class="sector-number">01</span> TUNNEL<small>防衛トンネル <span>↗</span></small></button>
+            <button data-stage-start="2"><span class="sector-number">02</span> COMPLEX<small>建築群・防衛コア <span>↗</span></small></button>
+            <button data-stage-start="3"><span class="sector-number">03</span> COLOSSUS<small>大型多脚戦車 <span>↗</span></small></button>
+            <button data-stage-start="4"><span class="sector-number">04</span> AIR RAID<small>巨大攻撃ヘリ <span>↗</span></small></button>
           </div>
         </div>
         <div class="controls">
@@ -79,6 +81,9 @@
           <label>音量 <input id="volume" type="range" min="0" max="1" step="0.05" value="0.35" /></label>
           <button id="mute-button">SOUND ON</button>
         </div>
+        </div>
+        <div class="hero-caption" aria-hidden="true"><span>VC—01 / ASSAULT UNIT</span><strong>四脚機動兵器</strong><small>OMNIDIRECTIONAL · NEURAL SYNC</small></div>
+        <footer class="title-footer"><span>突破せよ、その先へ。</span><span>4 SECTORS <i>/</i> ZERO GRAVITY LIMITS</span></footer>
       </main>
       <section id="pause-screen" class="overlay hidden">
         <h2>PAUSED</h2><p>一時停止中</p>

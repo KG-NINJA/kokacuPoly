@@ -110,7 +110,7 @@ export abstract class Enemy {
     this.revealTimer = duration;
     this.group.traverse((child) => {
       if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshBasicMaterial) {
-        child.material.color.setHex(0xffcf45);
+        child.material.color.setHex(COLORS.target);
       }
     });
   }
@@ -122,7 +122,7 @@ export abstract class Enemy {
       this.revealed = false;
       this.group.traverse((child) => {
         if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshBasicMaterial) {
-          child.material.color.setHex(0xff3157);
+          child.material.color.setHex(COLORS.enemy);
         }
       });
     }
