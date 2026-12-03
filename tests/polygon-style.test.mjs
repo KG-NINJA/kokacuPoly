@@ -35,7 +35,14 @@ test('solid enemies still respond to scan and hit reactions in both quality mode
     manager.reset();
     for (const enemy of manager.enemies) {
       enemy.group.traverse(object => {
-        if (object instanceof THREE.Mesh) assert.equal(object.material.wireframe, false);
+        if (object instanceof THREE.Mesh) {
+          assert.equal(object.material.wireframe, false);
+          assert.equal(object.material.fog, false, 'distance fog must not erase the solid hostile hull');
+          const colors = object.geometry.getAttribute('color');
+          assert.ok([...colors.array].every(value => value > 0.5), 'even unlit enemy faces retain a readable fill');
+          const edges = object.children.find(child => child instanceof THREE.LineSegments);
+          assert.ok(edges.material.opacity < 0.3, 'edges must not overpower the solid faces');
+        }
       });
       enemy.scan();
       assert.equal(enemy.revealed, true);

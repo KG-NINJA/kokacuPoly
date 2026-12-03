@@ -154,7 +154,7 @@ export class EnemyManager {
   }
 
   private add(enemy: Enemy): void {
-    applyPolygonStyle(enemy.group);
+    applyPolygonStyle(enemy.group, "enemy");
     this.initialPlacements.set(enemy, { position: enemy.group.position.clone(), rotation: enemy.group.quaternion.clone() });
     this.enemies.push(enemy);
     this.scene.add(enemy.group);
