@@ -7,6 +7,7 @@ import { TankBossEnemy } from "../entities/TankBossEnemy";
 import { AttackHeliBossEnemy } from "../entities/AttackHeliBossEnemy";
 import type { Enemy, EnemyShotCallback } from "../entities/Enemy";
 import type { Player } from "./Player";
+import { applyPolygonStyle } from "../graphics/PolygonStyle";
 
 export class EnemyManager {
   readonly enemies: Enemy[] = [];
@@ -153,6 +154,7 @@ export class EnemyManager {
   }
 
   private add(enemy: Enemy): void {
+    applyPolygonStyle(enemy.group, "enemy");
     this.initialPlacements.set(enemy, { position: enemy.group.position.clone(), rotation: enemy.group.quaternion.clone() });
     this.enemies.push(enemy);
     this.scene.add(enemy.group);

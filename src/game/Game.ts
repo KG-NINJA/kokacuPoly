@@ -17,6 +17,7 @@ import { ScanSystem } from "./ScanSystem";
 import { CollisionManager } from "./CollisionManager";
 import { createInitialState } from "./GameState";
 import { ScoreSystem } from "./ScoreSystem";
+import { COLORS } from "../config/graphicsConfig";
 
 export class Game {
   private bossExplosionTime = 0;
@@ -54,7 +55,7 @@ export class Game {
     private readonly audio: AudioManager,
     private readonly lowPerformance: boolean
   ) {
-    this.scene.fog = new THREE.FogExp2(0x020a0d, lowPerformance ? 0.012 : 0.008);
+    this.scene.fog = new THREE.FogExp2(COLORS.background, lowPerformance ? 0.012 : 0.008);
     this.renderer = new Renderer(canvas, lowPerformance);
     this.post = new PostProcessing(this.renderer.instance, this.scene, this.camera, lowPerformance);
     this.input = new InputManager(canvas);
